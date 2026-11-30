@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e34">
+<title>Clevimo · 四季研习室</title>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="studio/studio.css">
+<script defer src="art.js"></script><script defer src="studio/three.min.js"></script><script defer src="studio/clevimo-avatar.js"></script><script defer src="studio/clevimo-room.js"></script><script defer src="studio/studio.js"></script>
+</head><body>
+<div id="splash"><div class="launch"><i></i><img src="splash.webp" alt="Clevimo"><span></span></div><button id="skip">跳过动画</button></div>
+<main class="layout" id="world" hidden>
+<aside class="journal">
+<div class="wordmark"><img src="icon-192.png" alt="">Clevimo</div>
+<div class="journal-main"><div class="kicker">SEASONAL ATELIER</div><h1>四季研习室</h1><div class="rule"></div><p id="desk-message"></p>
+<div class="map"><button data-zone="0"><b>窗边书桌</b><small>学习计划 · 我的手账</small></button><div class="track"></div><button data-zone="1"><b>星轨衣帽间</b><small>伙伴装扮 · 游戏入口</small></button></div></div>
+<div class="journal-foot"><span id="date"></span><i></i><span>学习伙伴工作室</span></div>
+</aside>
+<section class="stage" id="stage" aria-label="四季研习室互动场景">
+<div id="surface"></div><div id="wash"></div><div id="pins"></div>
+<header class="head"><div class="place"><small>四季研习室</small><h2 id="place">窗边书桌</h2></div><button class="season-pill" id="weather"></button></header>
+<div class="ground"><button id="zone-toggle"></button><div class="dots" aria-hidden="true"><i></i><i></i></div></div>
+<p id="fallback" hidden>此设备使用静态场景，可继续点选房间里的物件。</p>
+<div id="notice" role="status"></div>
+<dialog id="sheet"><div id="sheet-content"></div></dialog>
+</section></main>
+<noscript>请启用 JavaScript 打开 Clevimo 四季研习室。</noscript>
+</body></html>

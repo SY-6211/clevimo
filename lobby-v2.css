@@ -1,0 +1,342 @@
+/* Round-two visual layer. Keep onboarding styles and interaction code independent. */
+.lobby-v2 {
+  --room-blue: #4b62a2;
+  --room-lilac: #eeeafa;
+  --room-mint: #dcece6;
+  --room-line: #dbe3ef;
+  --room-shadow: 0 10px 28px #344e7b0b;
+}
+.lobby-v2 .lobby-header { margin-bottom: 16px; align-items: center; }
+.lobby-v2 .greeting > span { color: #65758d; }
+.lobby-v2 .resource-pill { border-color: #e0e6f1; box-shadow: 0 2px 6px #273b5a03; }
+.lobby-v2 .resource-pill > span { font-size: 14px; }
+.lobby-v2 .resource-pill small { font-size: 12px; }
+.room-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+.room-toolbar h2 { font-size: 20px; line-height: 1.5; letter-spacing: -.3px; }
+.room-toolbar .toolbar-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.theme-chip, .figure-chip, .room-toolbar .text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #dce3ef;
+  border-radius: 12px;
+  background: #fff;
+  color: #4e6082;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.theme-chip:hover, .figure-chip:hover { background: #f0f3fc; border-color: #b7c5df; }
+.theme-chip svg, .figure-chip svg, .room-toolbar .text-button svg { width: 17px; height: 17px; }
+.active-season-label { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: #5b6c88; }
+.active-season-label .season-mode { color: #768198; font-size: 12px; }
+
+.lobby-pages-shell { overflow: hidden; width: 100%; border-radius: 24px; touch-action: pan-y; }
+.lobby-pages-track { display: flex; align-items: flex-start; width: 100%; transition: transform .32s cubic-bezier(.2,.7,.2,1); }
+.lobby-page { flex: 0 0 100%; width: 100%; min-width: 0; }
+.lobby-page[hidden] { display: none !important; }
+.lobby-page:focus { outline: none; }
+.lobby-scene-v2 {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #e9eff9;
+  border: 1px solid #dce4f0;
+  box-shadow: var(--room-shadow, 0 10px 28px #344e7b0b);
+  touch-action: pan-y;
+}
+[data-season="spring"] { --room-x: 0%; --room-y: 0%; --season-accent: #698d7a; --season-surface: #e9f3ed; }
+[data-season="summer"] { --room-x: 100%; --room-y: 0%; --season-accent: #4b7b9e; --season-surface: #e7f2f8; }
+[data-season="autumn"] { --room-x: 0%; --room-y: 100%; --season-accent: #9a744d; --season-surface: #f5eddf; }
+[data-season="winter"] { --room-x: 100%; --room-y: 100%; --season-accent: #6876a3; --season-surface: #ebedf7; }
+.room-art, .season-thumb-image, .theme-preview {
+  background-image: url("assets/room-seasons.webp");
+  background-position: var(--room-x, 0%) var(--room-y, 0%);
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+}
+.room-art { position: absolute; inset: 0; z-index: -2; }
+.room-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #eef4ff0b 35%, #e6edf51a); }
+.room-caption {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 27px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  background: #ffffffdc;
+  color: #526783;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px #334d7908;
+  pointer-events: none;
+}
+.scene-bubble-v2 {
+  position: absolute;
+  top: 11%;
+  left: 5%;
+  right: 8%;
+  z-index: 4;
+  padding: 10px 13px;
+  border: 1px solid #ffffffc9;
+  border-radius: 16px 16px 16px 5px;
+  background: #fffffff2;
+  color: #344762;
+  box-shadow: 0 5px 16px #253b6410;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.scene-bubble-v2 > span:first-child, .scene-bubble-v2 .bubble-speaker {
+  display: block;
+  color: #6c7890;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 3px;
+}
+.scene-bubble-v2 p { font-size: 14px; line-height: 1.6; margin: 0; }
+.scene-bubble-v2::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  left: 21px;
+  bottom: -5px;
+  background: #fffffff2;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+.anime-actor {
+  position: absolute;
+  z-index: 2;
+  width: 47%;
+  aspect-ratio: 1 / 2;
+  left: 6%;
+  bottom: 1%;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 18px;
+  transition: filter .18s, translate .18s;
+}
+.anime-actor:hover { filter: brightness(1.025); translate: 0 -2px; }
+.anime-actor:focus-visible { outline-offset: -4px; }
+.companion-sprite {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 2;
+  overflow: hidden;
+  isolation: isolate;
+}
+.companion-sprite .sprite-sheet { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.companion-sprite > img, .companion-sprite .sprite-sheet > img {
+  position: absolute;
+  display: block;
+  left: 0;
+  top: 0;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.companion-sprite.is-female > img, .companion-sprite.is-female .sprite-sheet > img,
+.is-female .companion-sprite > img, .is-female .companion-sprite .sprite-sheet > img { left: -100%; }
+.anime-actor .companion-sprite { width: 100%; height: 100%; }
+.figure-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 4;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: #ffffffdf;
+  color: #526780;
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.room-hotspots { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.room-hotspot {
+  pointer-events: auto;
+  position: absolute;
+  right: 4%;
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 6px;
+  min-height: 53px;
+  min-width: 89px;
+  max-width: 43%;
+  padding: 8px 9px;
+  border: 1px solid #ffffffde;
+  border-radius: 14px;
+  background: #fffffff0;
+  color: #3c5373;
+  box-shadow: 0 5px 15px #253b6415;
+  text-align: left;
+  transition: background .16s, translate .16s, box-shadow .16s;
+}
+.room-hotspot:hover { background: #fff; translate: 0 -2px; box-shadow: 0 7px 18px #253b6420; }
+.room-hotspot[data-action="wardrobe"], .room-hotspot.rack { top: 39%; }
+.room-hotspot[data-action="accessories"], .room-hotspot.accessories { top: 61%; right: 3%; }
+.room-hotspot[data-action="shoes"], .room-hotspot.shoes { bottom: 5%; }
+.hotspot-symbol { display: flex; align-items: center; justify-content: center; width: 27px; height: 30px; grid-row: 1 / 3; color: #7183a9; }
+.hotspot-symbol svg { width: 23px; height: 23px; }
+.hotspot-name { display: block; min-width: 0; font-size: 14px; font-weight: 650; line-height: 1.5; }
+.hotspot-meta { display: block; min-width: 0; font-size: 12px; line-height: 1.5; font-weight: 400; color: #71809a; }
+.hotspot-count { display: inline-flex; padding: 0 5px; border-radius: 6px; background: #edf0fa; color: #556b93; font-size: 12px; }
+.room-footer-hint { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 1px 18px; }
+.room-footer-hint p, .room-footer-hint > span { color: #6b7891; font-size: 12px; line-height: 1.6; }
+.page-dots { display: flex; align-items: center; gap: 0; }
+.page-dots button { display: inline-flex; align-items: center; justify-content: center; width: 34px; min-height: 44px; padding: 0; border: 0; background: transparent; }
+.page-dots button::before { content: ""; width: 6px; height: 6px; border-radius: 9px; background: #ccd5e8; transition: width .2s, background .2s; }
+.page-dots button.active::before, .page-dots button[aria-current="true"]::before { width: 18px; background: #6476b6; }
+.lobby-v2 .today-card { margin-top: 0; border-color: #dce4f1; box-shadow: var(--room-shadow); }
+.lobby-v2 .today-top { align-items: flex-start; }
+.lobby-v2 .lobby-title { font-size: 25px; }
+.lobby-v2 .today-sub { font-size: 14px; }
+.lobby-v2 .today-actions .primary-button { min-height: 49px; font-size: 16px; }
+.lobby-v2 .prototype-notice { font-size: 12px; }
+
+.destination-panel {
+  min-height: 440px;
+  padding: 24px 20px;
+  position: relative;
+  border: 1px solid #dce4f1;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #edf3ff 0%, #f7f4fd 100%);
+}
+.destination-panel .eyebrow { display: block; font-size: 13px; }
+.destination-panel h2 { font-size: 25px; line-height: 1.5; margin-bottom: 7px; }
+.destination-panel > p { font-size: 16px; line-height: 1.75; color: #64728a; margin-bottom: 21px; }
+.destination-cards { display: flex; flex-direction: column; gap: 12px; }
+.destination-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 92px;
+  padding: 17px;
+  border: 1px solid #dce4f1;
+  border-radius: 18px;
+  background: #ffffffec;
+  text-align: left;
+  box-shadow: 0 4px 12px #344e7b05;
+}
+.destination-card:hover { background: #fff; border-color: #b8c6e1; }
+.destination-icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 15px; background: #edf0fc; color: #6e7db6; flex-shrink: 0; }
+.destination-icon svg { width: 25px; height: 25px; }
+.destination-card:nth-child(2) .destination-icon { color: #4c8c82; background: #e8f5ef; }
+.destination-card:nth-child(3) .destination-icon { color: #a2793b; background: #fbf2df; }
+.destination-copy { flex: 1; min-width: 0; }
+.destination-copy strong, .destination-card h3 { display: block; font-size: 17px; line-height: 1.5; margin-bottom: 3px; }
+.destination-copy small, .destination-copy span, .destination-card p { display: block; color: #6b7991; font-size: 14px; line-height: 1.6; }
+.destination-card > .tag { flex-shrink: 0; font-size: 12px; }
+.destination-note { display: flex; gap: 7px; align-items: flex-start; margin-top: 23px; font-size: 14px; line-height: 1.75; color: #6b7890; }
+.destination-note svg { flex-shrink: 0; width: 17px; height: 17px; margin-top: 3px; }
+
+.season-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 21px; }
+.season-thumb { min-width: 0; min-height: 44px; padding: 4px; border: 1px solid #e0e5f1; border-radius: 14px; background: #fff; color: #53637d; text-align: center; }
+.season-thumb.active, .season-thumb[aria-pressed="true"] { border-color: #687aba; box-shadow: inset 0 0 0 1px #687aba; color: #3c5195; background: #f2f4ff; }
+.season-thumb-image { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 9px; background-color: var(--season-surface, #edf1f8); }
+.season-thumb-name { display: block; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 6px 0 3px; }
+.style-board { padding: 20px 0 4px; border-top: 1px solid #e3e9f3; }
+.style-board-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+.style-board h2 { font-size: 18px; line-height: 1.5; }
+.style-board-header > p { margin-top: 4px; }
+.style-board p, .design-note { font-size: 14px; line-height: 1.8; color: #65748d; }
+.design-note { margin: 12px 0 17px; }
+.companion-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 14px; }
+.companion-style-card { min-width: 0; padding: 12px 10px 13px; border: 1px solid #dfe6f2; border-radius: 18px; background: #edf3fb; text-align: center; }
+.companion-style-card:nth-child(2) { background: #f1edfb; }
+.companion-style-card > .comparison-figure { width: min(100%, 155px); aspect-ratio: 1 / 2; height: auto; margin: 0 auto 7px; }
+.companion-style-card h3, .companion-style-card strong { display: block; font-size: 15px; line-height: 1.5; font-weight: 650; }
+.companion-style-card p { font-size: 12px; line-height: 1.65; margin-top: 4px; }
+.companion-style-card .tag { margin-top: 7px; font-size: 12px; }
+.theme-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.theme-option { min-width: 0; min-height: 44px; padding: 5px 5px 10px; border: 1px solid #dce3ef; border-radius: 16px; background: #fff; text-align: center; color: #53637d; }
+.theme-option.active, .theme-option[aria-pressed="true"] { border-color: #6578bb; box-shadow: inset 0 0 0 1px #6578bb; background: #f1f4ff; color: #3f5398; }
+.theme-preview { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 11px; background-color: #eaf0f8; margin-bottom: 7px; }
+.theme-option strong { display: block; font-size: 15px; line-height: 1.5; }
+.theme-option small { display: block; font-size: 12px; line-height: 1.5; color: #748197; margin-top: 2px; }
+.theme-mode-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 15px; }
+.theme-mode-row > span { flex: 1; }
+.theme-mode-row input { width: 21px; height: 21px; accent-color: var(--primary); }
+.theme-mode-hint { font-size: 14px; line-height: 1.75; color: #64748c; }
+.structure-mode .lobby-scene-v2 { margin-top: 22px; }
+.structure-mode .room-art { opacity: .68; }
+.structure-mode .anime-actor { opacity: .82; }
+.structure-mode .scene-bubble-v2 { border-color: #899bd0; }
+.structure-mode .room-hotspot { border-style: dashed; border-color: #788fc8; }
+.structure-mode .lobby-pages-shell { overflow: visible; }
+
+@media (max-width: 560px) {
+  .lobby-v2 .lobby-header { margin-bottom: 13px; }
+  .lobby-v2 .room-toolbar { margin-bottom: 10px; }
+  .room-footer-hint { margin-bottom: 16px; }
+  .lobby-v2 .bottom-nav { box-shadow: 0 -4px 16px #3a527509; }
+}
+@media (max-width: 370px) {
+  .room-toolbar { gap: 6px; }
+  .room-toolbar h2 { font-size: 18px; }
+  .theme-chip, .figure-chip, .room-toolbar .text-button { font-size: 13px; padding-inline: 8px; }
+  .lobby-scene-v2 { border-radius: 20px; }
+  .scene-bubble-v2 { padding: 9px 11px; top: 10%; left: 5%; right: 6%; font-size: 14px; }
+  .scene-bubble-v2 > span:first-child { font-size: 11px; }
+  .anime-actor { width: 46%; left: 4%; }
+  .room-caption { top: 10px; right: 10px; font-size: 11px; }
+  .room-hotspot { padding: 7px; min-width: 83px; grid-template-columns: 23px minmax(0, 1fr); gap: 0 4px; border-radius: 12px; }
+  .hotspot-symbol { width: 23px; }
+  .hotspot-symbol svg { width: 20px; height: 20px; }
+  .hotspot-name { font-size: 14px; }
+  .hotspot-meta { font-size: 11px; }
+  .room-footer-hint p, .room-footer-hint > span { max-width: 205px; font-size: 12px; }
+  .page-dots button { width: 26px; }
+  .destination-panel { min-height: 390px; padding: 20px 15px; }
+  .destination-panel h2 { font-size: 23px; }
+  .destination-card { padding: 13px; gap: 10px; min-height: 88px; }
+  .destination-card > .tag { display: none; }
+  .destination-icon { width: 40px; height: 44px; }
+  .destination-copy strong, .destination-card h3 { font-size: 16px; }
+  .destination-copy small, .destination-copy span, .destination-card p { font-size: 14px; }
+  .season-strip { gap: 6px; }
+  .season-thumb { border-radius: 12px; padding: 3px; }
+  .season-thumb-name { font-size: 14px; }
+  .companion-style-card { padding-inline: 7px; }
+  .companion-style-card > .comparison-figure { width: min(100%, 136px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lobby-pages-track, .anime-actor, .room-hotspot, .page-dots button::before { transition: none; }
+  .anime-actor:hover, .room-hotspot:hover { translate: none; }
+}
+/* Asset alignment and refinements verified against the actual concept sheets. */
+.room-title{display:inline-flex;align-items:center;gap:7px;font-size:16px;font-weight:650;color:#435776}.room-toolbar>div{display:flex;gap:6px;flex-wrap:wrap}.hotspot-name{display:flex;flex-direction:column;gap:1px;font-size:15px;font-weight:650}.hotspot-name small{font-size:11px;font-weight:400;color:#697991}.scene-bubble-v2{top:4%;left:6%;right:6%}.room-hotspot[data-action="wardrobe"]{top:32%}.room-hotspot[data-action="accessories"]{top:53%}.room-hotspot[data-action="shoes"]{bottom:14%}.companion-sprite>img,.companion-sprite .sprite-sheet>img{left:-14%}.companion-sprite.is-female>img,.companion-sprite.is-female .sprite-sheet>img{left:-88%}.companion-sprite.is-bust{aspect-ratio:1;background-image:url('assets/companions.webp');background-size:600% 600%;background-position:28% 2%}.companion-sprite.is-bust.is-female{background-position:73% 5%}.companion-sprite.is-bust>img{visibility:hidden}.avatar-small>.companion-sprite,.profile-big>.companion-sprite,.mini-avatar>.companion-sprite{width:100%;height:100%}.avatar-preview>.companion-sprite{width:114px;height:228px;margin-left:20px}.avatar-art>.companion-sprite{width:90px;height:180px;margin:auto}.story-character>.companion-sprite{width:105px;height:210px;margin:auto}.wardrobe-preview>.companion-sprite{width:115px;height:230px;margin:auto}.outfit-weekend .companion-sprite>img{filter:hue-rotate(24deg) saturate(.86)}.destination-card>span:not(.destination-symbol):not(.destination-more){display:flex;flex-direction:column;gap:6px;min-width:0}.destination-card strong{font-size:19px}.destination-card small{font-size:14px;font-weight:400;line-height:1.7}.destination-card em{font-size:12px;font-style:normal;font-weight:400;color:#6d7691}.destination-more{margin-left:auto}.destination-footnote{display:flex;gap:10px;align-items:flex-start;margin-top:20px;padding:14px;background:#edf2fb;border-radius:14px;color:#586d89;font-size:14px;line-height:1.8}.destination-footnote>svg{margin-top:3px;flex-shrink:0}.room-step-button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:38px;height:44px;padding:7px;background:white;border:1px solid #dce4ef;border-radius:11px;color:#5b6e93}.room-step-button:disabled{opacity:.3}.swipe-caption{font-size:12px;text-align:center;color:#667894;margin:-2px 0 20px}.theme-auto{display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:#fff;border:1px solid #dce4ef;border-radius:16px;text-align:left;margin-bottom:16px}.theme-auto.active{border-color:#6475b6;background:#f1f3ff}.theme-auto>span{display:flex;flex-direction:column;gap:5px;flex:1}.theme-auto strong{font-size:15px}.theme-auto small{font-size:13px;color:#6a7890}.theme-picker .theme-preview{display:block;width:100%;aspect-ratio:4/5}.theme-option strong{display:block;font-size:14px;padding:9px}.season-strip .season-thumb-image{aspect-ratio:4/5;min-height:0}.comparison-figure>.companion-sprite{width:100%;height:100%}.companion-style-card{color:#435776}.review-actions{justify-content:center}.review-button{white-space:nowrap}.lobby-pages-shell:focus-within{outline-offset:2px}.style-board,.season-preview-section{scroll-margin-top:20px}.structure-mode .lobby-scene-v2::after{content:'人物与装扮区域';position:absolute;top:0;left:0;background:#4e60b8;color:white;font-size:12px;z-index:6;padding:3px 8px}.structure-mode .lobby-scene-v2{outline:1px dashed #7488ca}.structure-mode .room-hotspot{outline:1px dashed #768bc7;outline-offset:2px}
+@media(max-width:370px){.room-title{font-size:14px}.room-toolbar{gap:5px}.theme-chip,.figure-chip{font-size:12px;padding:7px}.room-toolbar>div{gap:5px}.avatar-art>.companion-sprite{width:77.5px;height:155px}.scene-bubble-v2 p{font-size:13px}.room-hotspot{min-width:78px;padding:7px;gap:4px}.hotspot-name{font-size:14px}.hotspot-name small{font-size:10px}.room-step-button{width:30px;padding:5px}.page-dots button{padding-inline:6px;font-size:12px}.resource-pill>span{font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){.lobby-pages-track{transition:none}.anime-actor:hover,.room-hotspot:hover{translate:0}}
+/* Keep labeled space controls readable; hidden panes do not change the scene height. */
+.page-dots{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}.page-dots button{width:auto;min-width:0;flex:1;min-height:44px;border:1px solid transparent;border-radius:11px;background:transparent;padding:8px 6px;font-size:13px;white-space:nowrap;color:#697a93}.page-dots button::before{display:none}.page-dots button.active{background:#eaf0ff;color:#445c9e;border-color:#dce4f6;font-weight:650}.destination-card+.destination-card{margin-top:12px}.destination-symbol{width:43px;height:43px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#e9edfa;color:#7180b7;border-radius:13px}.card-blue .destination-symbol{background:#e4f1f9;color:#5c86aa}.companion-style-card>.comparison-figure{display:block}.companion-style-card>span:last-child{display:block;font-size:14px;font-weight:600}.companion-style-card.active{border-color:#6b7fbc;box-shadow:inset 0 0 0 1px #6b7fbc}.structure-mode .lobby-pages-shell{overflow:hidden}.screen.lobby.lobby-v2 .season-preview-section{margin-top:24px}.lobby-v2 .room-toolbar .theme-chip,.lobby-v2 .room-toolbar .figure-chip{font-size:12px;padding:7px 8px}.lobby-pages-shell{height:auto}.lobby-pages-track{align-items:stretch}.lobby-page{height:0;overflow:hidden;pointer-events:none}.lobby-page.active{height:auto;overflow:visible;pointer-events:auto}.lobby-v2 .room-toolbar .room-title{font-size:15px}.lobby-v2 .room-footer-hint{gap:6px;margin-bottom:8px}.lobby-v2 .scene-bubble-v2{top:4%}
+.embed-preview .review-bar,.embed-preview .preview-caption,.embed-preview .workspace-note{display:none}.embed-preview .workspace{padding:0}.embed-preview .app-frame{margin:0;border:0;border-radius:0;max-width:430px;min-height:100dvh;box-shadow:none}.embed-preview .app-top{min-height:52px;padding-block:10px}.embed-preview #screen{min-height:calc(100dvh - 52px)}
+/* Remove adjacent-sheet slivers and keep the character's shoes unobstructed. */
+.companion-sprite:not(.is-bust){clip-path:inset(0 10% 0 10%)}h1[tabindex="-1"]:focus{outline:none}.lobby-v2 .figure-caption{left:auto;right:10px;bottom:8px;font-size:10px;max-width:58%;padding:2px 5px}.companion-style-card>span:last-child{font-size:13px}.destination-panel{box-shadow:none}
+@media(max-width:370px){.lobby-v2 .lobby-title{font-size:22px}.hotspot-name small{font-size:11px}}
