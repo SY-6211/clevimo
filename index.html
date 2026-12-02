@@ -1,27 +1,56 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e34">
-<title>Clevimo · 四季研习室</title>
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="studio/studio.css">
-<script defer src="art.js"></script><script defer src="studio/three.min.js"></script><script defer src="studio/clevimo-avatar.js"></script><script defer src="studio/clevimo-room.js"></script><script defer src="studio/studio.js"></script>
-</head><body>
-<div id="splash"><div class="launch"><i></i><img src="splash.webp" alt="Clevimo"><span></span></div><button id="skip">跳过动画</button></div>
-<main class="layout" id="world" hidden>
-<aside class="journal">
-<div class="wordmark"><img src="icon-192.png" alt="">Clevimo</div>
-<div class="journal-main"><div class="kicker">SEASONAL ATELIER</div><h1>四季研习室</h1><div class="rule"></div><p id="desk-message"></p>
-<div class="map"><button data-zone="0"><b>窗边书桌</b><small>学习计划 · 我的手账</small></button><div class="track"></div><button data-zone="1"><b>星轨衣帽间</b><small>伙伴装扮 · 游戏入口</small></button></div></div>
-<div class="journal-foot"><span id="date"></span><i></i><span>学习伙伴工作室</span></div>
-</aside>
-<section class="stage" id="stage" aria-label="四季研习室互动场景">
-<div id="surface"></div><div id="wash"></div><div id="pins"></div>
-<header class="head"><div class="place"><small>四季研习室</small><h2 id="place">窗边书桌</h2></div><button class="season-pill" id="weather"></button></header>
-<div class="ground"><button id="zone-toggle"></button><div class="dots" aria-hidden="true"><i></i><i></i></div></div>
-<p id="fallback" hidden>此设备使用静态场景，可继续点选房间里的物件。</p>
-<div id="notice" role="status"></div>
-<dialog id="sheet"><div id="sheet-content"></div></dialog>
-</section></main>
-<noscript>请启用 JavaScript 打开 Clevimo 四季研习室。</noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f8fa">
+  <title>Clevimo · 窗边书桌</title>
+  <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-icon.png"><link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="atelier/desk.css"><link rel="stylesheet" href="atelier/book.css">
+  <script defer src="art.js"></script><script defer src="atelier/book.js"></script><script defer src="atelier/desk.js"></script>
+</head>
+<body>
+  <div id="launch" hidden><img src="splash.webp" alt="Clevimo"><button type="button" id="skip-launch">跳过</button></div>
+  <div id="world" hidden>
+    <header class="mast"><div class="mast-inner">
+      <div class="brand"><img src="icon-192.png" alt=""><span>Clevimo</span></div>
+      <nav aria-label="书房工具"><button id="header-book"><i data-icon="book"></i>我的手账</button><span class="navrule"></span><button class="round" id="settings" aria-label="书房设置" title="书房设置"><i data-icon="settings"></i></button></nav>
+    </div></header>
+    <main class="spread" id="spread">
+      <section class="room-block" aria-labelledby="room-title">
+        <div class="room-heading"><h1 id="room-title">窗边书桌</h1><button id="weather-tag" aria-label="选择四季窗景"><span class="season-flower" aria-hidden="true">❄</span><span id="season-text"></span><i data-icon="chevron"></i></button></div>
+        <div class="scene" id="scene">
+          <div class="cabin">
+            <div class="window"><img id="landscape" alt=""><div id="weather-air" aria-hidden="true"></div></div>
+            <img class="room-art" src="atelier/room.webp" alt="浅蓝书房里，木桌倚着一扇俯瞰山谷的大窗。">
+            <button id="coffee-spot" aria-label="查看黑咖啡和金币" title="黑咖啡与金币"></button>
+            <button id="book-spot" aria-label="翻开桌上的学习手账"><span class="pin-label"><i data-icon="book"></i>学习手账</span></button>
+            <div class="actor-shadow"></div>
+            <button class="actor" id="actor" aria-label="听听学习伙伴的提示"><img id="sprite" alt=""></button>
+            <div class="fx-anchor" aria-hidden="true"><i id="arc"></i><span id="hand-star">✦<b>✧</b></span></div>
+            <p class="bubble" id="bubble" hidden></p>
+            <button id="room-study" class="room-study"><i data-icon="book"></i>今日学习<i data-icon="arrow"></i></button>
+          </div>
+        </div>
+      </section>
+      <aside class="pages" aria-label="学习计划">
+        <div class="dateline"><span id="today-date"></span><i></i><span class="gold-star" aria-hidden="true">✦</span></div>
+        <div class="welcome"><h2 id="hello"></h2><p id="welcome-copy">今天也在窗边，学一点英语。</p></div>
+        <section class="lesson paper" id="lesson" aria-label="今日学习"></section>
+        <button class="collection" id="collection"><span class="medal" aria-hidden="true">✦</span><span><strong>我的学习徽章</strong><small id="badge-count"></small></span><i data-icon="chevron"></i></button>
+      </aside>
+    </main>
+    <dialog id="options" aria-labelledby="options-title"><form method="dialog"><div class="option-heading"><h2 id="options-title">书房设置</h2><button class="round" aria-label="关闭设置"><i data-icon="close"></i></button></div></form>
+      <fieldset><legend>四季窗景</legend><div class="season-choices" id="season-choices"></div></fieldset>
+      <fieldset><legend>学习伙伴</legend><div class="partner-choices"><button type="button" data-gender="female">女伙伴</button><button type="button" data-gender="male">男伙伴</button></div></fieldset>
+      <fieldset class="effect-settings"><legend>动态效果</legend>
+        <label>窗外的季节动画<input type="checkbox" id="weather-motion"></label>
+        <label>学完时亮起蓝弧<input type="checkbox" id="arc-on"></label>
+        <label>提示和答对时闪现星光<input type="checkbox" id="star-on"></label>
+      </fieldset>
+      <button type="button" id="leave-account" class="text-btn">返回账号入口</button>
+    </dialog>
+    <dialog id="cup-panel" aria-labelledby="cup-title"><form method="dialog"><div class="option-heading"><h2 id="cup-title">书桌上的黑咖啡</h2><button class="round" aria-label="合上"><i data-icon="close"></i></button></div></form><p>黑咖啡 <strong id="cup-count"></strong></p><p>金币 · 240 枚</p><button type="button" class="btn-main" id="claim-cup"></button></dialog>
+  </div>
+  <noscript>请启用 JavaScript 打开 Clevimo 书房。</noscript>
 </body></html>

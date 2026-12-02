@@ -3,37 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f7ff">
-  <meta name="description" content="Cognify 四季大厅视觉与交互原型。竖屏、左右滑动、衣架与装扮入口、四季窗景和男女角色小样。">
-  <title>Cognify · 四季大厅视觉原型</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%23585fe7'/%3E%3Cpath d='M30 14a12 12 0 1 0 0 20' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#eff5fa">
+  <meta name="description" content="在 Clevimo 窗边书桌遇见学习伙伴，写下属于你的英语计划。">
+  <title>初次见面 · Clevimo</title>
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="integration.css">
-  <link rel="stylesheet" href="lobby-v2.css">
+  <link rel="stylesheet" href="studio/onboarding.css">
   <script src="art.js" defer></script>
   <script src="app.js" defer></script>
-<link rel="stylesheet" href="studio/onboarding.css"><link rel="apple-touch-icon" href="apple-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"></head>
+</head>
 <body data-studio class="new-onboard">
   <div class="workspace">
-    <header class="review-bar" aria-label="原型评审工具">
-      <div class="brand"><span class="brand-mark">C</span><span>Cognify <small>第二轮 · 大厅视觉与交互</small></span></div>
-      <div class="review-actions">
-        <button class="review-button" data-action="review-first">首次使用</button>
-        <button class="review-button" data-action="review-lobby">直达大厅</button>
-        <button class="review-button" data-action="review-board">四季与人物</button>
-        <button class="review-button" data-action="review-structure" aria-pressed="false">大厅结构</button>
-        <button class="review-button" data-action="review-reset">重置</button>
-      </div>
-    </header>
-    <div class="preview-caption">轻动漫四季工作室 · 左右滑动探索 · 人物为风格小样</div>
     <div id="app" class="app-frame">
-      <div class="app-top"><span class="top-brand"><img src="icon-192.png" width="32" height="32" style="border-radius:8px" alt=""> Clevimo</span><a class="prototype-pill" href="index.html?view=lobby">先逛大厅</a></div>
+      <header class="app-top"><span class="top-brand"><img src="icon-192.png" width="32" height="32" alt=""> Clevimo</span><a class="prototype-pill" href="index.html?view=lobby">先逛书房 <span aria-hidden="true">›</span></a></header>
       <main id="screen"></main>
       <div id="modal-root"></div>
       <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     </div>
-    <p class="workspace-note">示例邮箱 demo@cognify.test · 演示验证码 123456<br>四季房间与人物为原创风格小样。账号、Agent 和奖励仍为示例。</p>
   </div>
-  <noscript>请启用 JavaScript，以体验五个页面之间的交互。</noscript>
+  <noscript>请启用 JavaScript 以进入 Clevimo 书房。</noscript>
 </body>
 </html>

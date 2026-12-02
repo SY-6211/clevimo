@@ -3,7 +3,7 @@
   const STORAGE_KEY = 'cognify.round1.v1';
   const DEFAULT = {
     version: 1, signedIn: false, completed: false, current: 'auth',
-    user: { name: '', gender: 'female', email: 'demo@cognify.test' },
+    user: { name: '', gender: 'female', email: 'demo@clevimo.test' },
     learning: { purpose: 'travel', goal: '能在旅行时完成基本英语交流', level: 'beginner', minutes: 15, days: 5, weeks: 12 },
     introSeen: false, welcomeSeen: false, outfit: 'default', claimed: false, confirmedLearning: null,
     seasonMode: 'auto', season: 'autumn'
@@ -69,31 +69,31 @@
   function authScreen() {
     const register = ui.authTab === 'register';
     return `<section class="screen onboarding auth-screen">
-      <div class="auth-hero"><div class="hero-decoration">${icon('spark', 27)}</div><div class="avatar-preview">${avatar('female')}</div><div class="hero-copy"><span class="eyebrow">学习，也是一场有伙伴的冒险</span><h1 class="screen-title" tabindex="-1">每天一点，<br>一起向前。</h1><p class="screen-copy">从一个小目标开始，<br>遇见陪你成长的学习伙伴。</p></div></div>
+      <div class="auth-hero" style="--window:url('atelier/seasons/${currentSeason()}.png')"><div class="hero-copy"><h1 class="screen-title" tabindex="-1">欢迎来到<br>窗边书桌</h1><p class="screen-copy">和伙伴见个面，<br>写下你的第一个英语目标。</p></div><div class="avatar-preview">${avatar('female')}</div></div>
       <div class="auth-tabs" role="tablist" aria-label="账号入口"><button role="tab" id="register-tab" aria-controls="auth-form" aria-selected="${register}" class="${register ? 'active' : ''}" data-action="auth-register">创建账号</button><button role="tab" id="login-tab" aria-controls="auth-form" aria-selected="${!register}" class="${!register ? 'active' : ''}" data-action="auth-login">已有账号</button></div>
       <form id="auth-form" class="form-stack" novalidate aria-labelledby="${register ? 'register-tab' : 'login-tab'}">
-        <label class="field"><span class="field-label">示例邮箱</span><span class="input-with-icon">${icon('mail', 20)}<input id="email" name="email" type="email" inputmode="email" autocomplete="off" value="${esc(state.user.email)}" placeholder="demo@cognify.test"${invalid('email')}></span>${errorFor('email')}</label>
+        <label class="field"><span class="field-label">示例邮箱</span><span class="input-with-icon">${icon('mail', 20)}<input id="email" name="email" type="email" inputmode="email" autocomplete="off" value="${esc(state.user.email)}" placeholder="demo@clevimo.test"${invalid('email')}></span>${errorFor('email')}</label>
         <div class="field"><span class="field-label"><label for="code">演示验证码</label><button type="button" class="text-button" data-action="fill-code">填入示例</button></span><input id="code" name="code" type="text" inputmode="numeric" autocomplete="off" maxlength="6" value="${esc(ui.code)}" placeholder="请输入 123456"${invalid('code')}>${errorFor('code')}</div>
         <button class="primary-button" type="submit" ${ui.busy ? 'disabled' : ''}>${ui.busy ? '正在进入…' : register ? '创建示例账号，开始旅程' : '登录示例账号'}</button>
       </form>
       <button class="secondary-button demo-enter" data-action="demo-enter">一键体验示例账号</button>
-      <div class="auth-benefits"><span>${icon('book', 17)}每日小目标</span><span>${icon('heart', 17)}伙伴陪伴</span><span>${icon('game', 17)}边学边探索</span></div>
-      <p class="legal-note">仅演示交互流程，请勿填写真实账号信息。<br>不会发送邮件，也不会创建真实账号。</p>
+
+      <p class="legal-note">示例账号和学习进度保存在当前浏览器。请使用示例邮箱体验。</p>
     </section>`;
   }
   function avatarScreen() {
     return `<section class="screen onboarding">${stepHeader(2, true)}
-      <span class="eyebrow">认识你的伙伴</span><h1 class="screen-title" tabindex="-1">这段旅程，<br>想以什么模样开始？</h1><p class="screen-copy">选择喜欢的虚拟形象，之后也能更换。</p>
-      <div class="avatar-grid" role="group" aria-label="选择虚拟形象">${['female', 'male'].map(g => `<button type="button" class="avatar-option ${state.user.gender === g ? 'active' : ''}" data-action="gender" data-value="${g}" aria-pressed="${state.user.gender === g}"><div class="avatar-art">${avatar(g)}</div><span class="avatar-option-label">${g === 'female' ? '女角色' : '男角色'}<span class="selection-check">${icon('check', 16)}</span></span></button>`).join('')}</div>
-      <p class="art-note">两位伙伴都能穿上同一套制服、探索装和恐龙装。</p>
+      <h1 class="screen-title" tabindex="-1">选一位学习伙伴</h1><p class="screen-copy">谁来陪你坐在窗边？以后也可以在书房设置里换一位。</p>
+      <div class="avatar-grid" role="group" aria-label="选择学习伙伴">${['female', 'male'].map(g => `<button type="button" class="avatar-option ${state.user.gender === g ? 'active' : ''}" data-action="gender" data-value="${g}" aria-pressed="${state.user.gender === g}"><div class="avatar-art">${avatar(g)}</div><span class="avatar-option-label">${g === 'female' ? '女伙伴' : '男伙伴'}<span class="selection-check">${icon('check', 16)}</span></span></button>`).join('')}</div>
+
       <form id="avatar-form" class="form-stack" novalidate><label class="field nickname-card"><span class="field-label">希望我怎么称呼你？</span><input id="nickname" name="nickname" type="text" autocomplete="nickname" maxlength="12" value="${esc(state.user.name)}" placeholder="例如：小知"${invalid('nickname')}><span class="field-hint">1–12 个字，不必使用真实姓名。</span>${errorFor('nickname')}</label>
       <button class="primary-button" type="submit">选好了，继续</button></form>
-      ${footer('虚拟形象选择与用户真实性别无关。')}
+
     </section>`;
   }
   function learningScreen() {
     return `<section class="screen onboarding">${stepHeader(3, true)}
-      <span class="eyebrow">先定一个小目标</span><h1 class="screen-title" tabindex="-1">${esc(state.user.name || '小知')}，<br>这次想学到什么？</h1><p class="screen-copy">先从英语开始。未来这里会加入更多科目。</p>
+      <h1 class="screen-title" tabindex="-1">${esc(state.user.name || '小知')}，<br>你想怎样用英语？</h1><p class="screen-copy">写下最想做到的一件小事，伙伴会把它记在手账里。</p>
       <form id="learning-form" class="form-stack" novalidate>
         <div class="subject-chip">${icon('book', 19)}英语学习<span>当前开放</span></div>
         <div class="field"><span class="field-label">你最想在哪种场景用到英语？</span><div class="choice-grid" role="group" aria-label="学习场景">${Object.entries(PURPOSES).map(([key, text]) => `<button type="button" class="choice ${state.learning.purpose === key ? 'active' : ''}" data-action="purpose" data-value="${key}" aria-pressed="${state.learning.purpose === key}"><span class="choice-title">${icon(key === 'travel' ? 'map' : key === 'daily' ? 'heart' : 'bag', 20)}${text}</span></button>`).join('')}</div></div>
@@ -102,7 +102,7 @@
         <div class="field"><span class="field-label">每天留多少时间？</span><div class="option-row" role="group" aria-label="每日学习时间">${[10, 15, 30].map(n => `<button type="button" class="option ${state.learning.minutes === n ? 'active' : ''}" data-action="minutes" data-value="${n}" aria-pressed="${state.learning.minutes === n}">${n} 分钟</button>`).join('')}</div></div>
         <div class="field"><span class="field-label">每周计划学习几天？</span><div class="option-row" role="group" aria-label="每周学习天数">${[3, 5, 7].map(n => `<button type="button" class="option ${state.learning.days === n ? 'active' : ''}" data-action="days" data-value="${n}" aria-pressed="${state.learning.days === n}">${n} 天</button>`).join('')}</div></div>
         <button class="primary-button" type="submit" ${ui.busy ? 'disabled' : ''}>${ui.busy ? '正在整理示例计划…' : '看看我的学习计划'}</button>
-      </form>${footer('当前为模板示例，尚未连接 Agent。')}
+      </form>${footer('这里会按你选择的时长和频率生成示例计划。')}
     </section>`;
   }
   function planData() {
@@ -115,14 +115,14 @@
   function planScreen() {
     const p = planData();
     return `<section class="screen onboarding">${stepHeader(4, true)}
-      <span class="eyebrow">一步一步，就会到达</span><h1 class="screen-title" tabindex="-1">这份小计划，<br>从今天开始。</h1><p class="screen-copy">先看看是否适合你，随时可以回去调整。</p>
+      <h1 class="screen-title" tabindex="-1">你的英语学习计划</h1><p class="screen-copy">看看这个节奏是否适合你，确认后就把目标写进手账。</p>
       <div class="plan-header"><span class="plan-chip">${icon('spark', 16)}12 周示例计划</span><h2>${esc(state.learning.goal)}</h2><p>${esc(PURPOSES[state.learning.purpose])} · ${esc(LEVELS[state.learning.level])}</p></div>
       <div class="summary-card"><div class="summary-row"><span>每天</span><span class="summary-value">${state.learning.minutes}<small> 分钟</small></span></div><div class="summary-row"><span>每周</span><span class="summary-value">${state.learning.days}<small> 天</small></span></div><div class="summary-row"><span>每日新词示例</span><span class="summary-value">${p.words}<small> 个</small></span></div></div>
       <div class="section-heading"><h2>每天的三个小步骤</h2><span>共 ${state.learning.minutes} 分钟</span></div>
       <div class="schedule-list">${[['book', '认识新词', '先认识，再理解'], ['refresh', '复习回想', '把学过的内容记牢'], ['game', '情境应用', '在小挑战里用出来']].map((item, i) => `<div class="schedule-item"><span class="schedule-icon tone-${i}">${icon(item[0])}</span><div class="schedule-copy"><strong>${item[1]}</strong><span>${item[2]}</span></div><span class="schedule-duration">${p.segments[i]} 分钟</span></div>`).join('')}</div>
       <div class="section-heading"><h2>看得见的里程碑</h2><span>按本次设置展示</span></div><div class="milestone-list">${[4, 8, 12].map((week, i) => `<div class="milestone"><span class="milestone-dot">${icon(i === 2 ? 'trophy' : 'check', 15)}</span><div class="milestone-info"><strong>第 ${week} 周</strong><span>累计接触约 ${p.words * state.learning.days * week} 个新词</span></div></div>`).join('')}</div>
       ${dialogue('偶尔忙一点也没关系。之后可以调整计划，继续向前就好。')}
-      <div class="screen-footer"><button class="primary-button" data-action="accept-plan" ${ui.busy ? 'disabled' : ''}>${ui.busy ? '正在保存示例设置…' : '接受计划，进入大厅'}</button><button class="text-button" data-action="edit-plan">调整我的设置</button></div>
+      <div class="screen-footer"><button class="primary-button" data-action="accept-plan" ${ui.busy ? 'disabled' : ''}>${ui.busy ? '正在保存示例设置…' : '写进手账，进入书房'}</button><button class="text-button" data-action="edit-plan">调整我的设置</button></div>
       ${footer('示例数值用于验证界面，不代表正式学习成效。')}
     </section>`;
   }
@@ -145,7 +145,7 @@
   function currentSeason() { return state.seasonMode === 'manual' ? state.season : seasonForMonth(new Date().getMonth() + 1); }
   function animeSprite(gender, variant) {
     const female = gender !== 'male';
-    if (document.body.hasAttribute('data-studio')) return `<img class="studio-portrait" src="studio/${female ? 'female' : 'male'}-studio.webp" alt="${female ? '女' : '男'}伙伴">`;
+    if (document.body.hasAttribute('data-studio')) return `<img class="studio-portrait" src="atelier/characters/${female ? 'female' : 'male'}-idle.webp" alt="${female ? '女' : '男'}伙伴">`;
     return `<span class="companion-sprite ${female ? 'is-female' : ''} ${variant === 'bust' ? 'is-bust' : ''}" role="img" aria-label="${female ? '女' : '男'}角色风格小样"><img src="assets/companions.webp" alt="" draggable="false"></span>`;
   }
   function switchLobbyPage(index) {
@@ -208,10 +208,10 @@
       return;
     }
     document.getElementById('app').classList.toggle('structure-mode', ui.structure);
-    document.querySelector('[data-action="review-structure"]').setAttribute('aria-pressed', String(ui.structure));
+
     const views = { auth: authScreen, avatar: avatarScreen, learn: learningScreen, plan: planScreen, lobby: lobbyScreen };
     screen.innerHTML = (views[ui.screen] || authScreen)();
-    document.title = `${{ auth: '登录与注册', avatar: '创建虚拟形象', learn: '学习设置', plan: '确认学习计划', lobby: ui.structure ? '大厅结构稿' : '我的大厅' }[ui.screen]} · Clevimo`;
+    document.title = `${{ auth: '登录与注册', avatar: '选择学习伙伴', learn: '学习设置', plan: '确认学习计划', lobby: ui.structure ? '大厅结构稿' : '我的大厅' }[ui.screen]} · Clevimo`;
   }
   function openModal(type) {
     returnFocus = document.activeElement;
@@ -244,7 +244,7 @@
     if (modal === 'intro' || modal === 'welcome') {
       if (modal === 'intro' && document.body.hasAttribute('data-studio')) {
         const last = ui.storyIndex === 1;
-        return { title: '窗边来信', body: `<div class="comic-panel ${last ? 'inside' : 'outside'}" style="--window:url('studio/view-${currentSeason()}.webp')">${last ? avatar(state.user.gender) : ''}</div><div class="comic-caption"><small>序章 · ${last ? '2' : '1'} / 2</small><h3>${last ? '「这张书桌，给你留着。」' : '山谷里，有一封给你的信。'}</h3><p>${last ? '伙伴把计划本翻到第一页。“我们先认识一下，再写下你想学的事。”' : '你沿着溪边的石桥走进研习室。窗边那枚金色箭头，正指向一本还没写上名字的手账。'}</p></div>`, footer: `<div class="story-controls"><button class="text-button" data-action="close-modal">跳过序章</button><button class="primary-button" data-action="story-next">${last ? '认识伙伴' : '推开房门'}</button></div>` };
+        return { title: '窗边来信', body: `<div class="comic-panel ${last ? 'inside' : 'outside'}" style="--window:url('atelier/seasons/${currentSeason()}.png')">${last ? avatar(state.user.gender) : ''}</div><div class="comic-caption"><small>序章 · ${last ? '2' : '1'} / 2</small><h3>${last ? '「书桌边还有一个位置。」' : '石桥的那一头，窗户亮着。'}</h3><p>${last ? '伙伴扶正头发上的金箭头，把浅蓝手账翻到第一页。「我该怎么称呼你？」' : '你沿着溪边的小路走过石桥。窗边的伙伴看见了你，朝你招了招手。'}</p></div>`, footer: `<div class="story-controls"><button class="text-button" data-action="close-modal">跳过序章</button><button class="primary-button" data-action="story-next">${last ? '认识伙伴' : '推开房门'}</button></div>` };
       }
       const stories = modal === 'intro' ? [
         ['你好，新朋友。', '从今天起，我们一起把“想学”变成每天的一小步。'],
@@ -263,7 +263,7 @@
     if (modal === 'energy' || modal === 'signin') return { title: '黑咖啡 · 挑战体力', body: `<div class="energy-display">${icon('coffee', 44)}<strong>${state.claimed ? 19 : 18}<small>/24</small></strong><span>示例数量</span></div><div class="info-list"><div class="info-row"><span>自然恢复上限</span><strong>24 个</strong></div><div class="info-row"><span>每日签到</span><strong>额外 1 个</strong></div><div class="info-row"><span>签到溢出展示</span><strong>最高 25/24</strong></div></div><p class="screen-copy">用于卡牌与跑酷挑战；基础背词、复习入口始终保留。恢复速度和每局消耗待小组确认。</p>${note}`, footer: `<button class="primary-button" data-action="claim" ${state.claimed ? 'disabled' : ''}>${state.claimed ? '本次演示已领取' : '模拟领取 1 个黑咖啡'}</button>` };
     if (modal === 'collection') return { title: '我的收藏', body: `<p class="screen-copy">抽取、购买与已经拥有的物品，从这里集中进入。</p><div class="collection-links">${[['draw', 'spark', '惊喜抽取'], ['shop', 'bag', '装扮商店'], ['inventory', 'shirt', '物品背包']].map(([action, ico, text]) => `<button class="collection-link" data-action="${action}">${icon(ico)}<span>${text}</span>${icon('chevron', 18)}</button>`).join('')}</div>${note}` };
     if (modal === 'companion') return { title: '伙伴互动', body: `<div class="story-layout"><div class="story-character">${avatar(state.user.gender)}</div><div class="story-copy"><span class="tag">固定对白示例 · Agent 待接入</span><h3>${name}，我们一起慢慢来。</h3><p>今天想先完成学习，还是先熟悉一下大厅？</p></div></div>`, footer: '<div class="button-row"><button class="secondary-button" data-action="close-modal">先逛逛大厅</button><button class="primary-button" data-action="today">看看今日学习</button></div>' };
-    if (modal === 'help') return { title: '这一轮可以体验什么', body: '<ul class="info-list help-list"><li>五页流程：登录、创建形象、学习设置、计划确认、大厅。</li><li>大厅的导航、伙伴对白、装扮和功能入口。</li><li>示例穿搭保存、模拟签到和浏览器内进度恢复。</li><li>顶部工具可以重新体验首登，或查看大厅结构标注。</li></ul><p class="screen-copy">人物、对白、账号、学习计划和奖励均为占位示例，不会连接真实服务。名称和 Logo 暂不定稿。</p>' };
+    if (modal === 'help') return { title: '这一轮可以体验什么', body: '<ul class="info-list help-list"><li>选择学习伙伴，告诉伙伴你的昵称。</li><li>设定英语目标，确认每周学习计划。</li><li>进入书房后，点桌上的手账查看目标和徽章。</li></ul><p class="screen-copy">本次体验的账号与计划保存在当前浏览器。</p>' };
     if (modal === 'reset') return { title: '重新开始体验？', body: '<p class="screen-copy">将清除当前浏览器中这版原型的昵称、形象、学习设置和演示进度。不会影响任何真实账号或现有 GitHub 项目。</p>', footer: '<div class="button-row"><button class="secondary-button" data-action="close-modal">保留当前进度</button><button class="primary-button" data-action="confirm-reset">清除并重新开始</button></div>' };
     const extras = {
       accessories: ['饰品柜', '这里将放置帽子、眼镜、发饰等分类。人物动作和饰品素材后续设计。'],
@@ -280,7 +280,7 @@
     if (!ui.modal) return;
     const content = modalContent();
     document.body.classList.add('modal-open');
-    modalRoot.innerHTML = `<div class="modal-overlay"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1"><header class="sheet-header"><h2 id="sheet-title">${content.title}</h2><button class="sheet-close icon-button" data-action="close-modal" aria-label="关闭">${icon('close')}</button></header><div class="sheet-body">${content.body}</div><footer class="sheet-footer">${content.footer || '<button class="primary-button" data-action="close-modal">回到大厅</button>'}</footer></section></div>`;
+    modalRoot.innerHTML = `<div class="modal-overlay"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1"><header class="sheet-header"><h2 id="sheet-title">${content.title}</h2><button class="sheet-close icon-button" data-action="close-modal" aria-label="关闭">${icon('close')}</button></header><div class="sheet-body">${content.body}</div><footer class="sheet-footer">${content.footer || '<button class="primary-button" data-action="close-modal">关闭</button>'}</footer></section></div>`;
     requestAnimationFrame(() => { const sheet = modalRoot.querySelector('.sheet'); if (sheet) sheet.focus(); });
   }
   function demoLobby() {
@@ -298,7 +298,7 @@
   }
   function runAuth() {
     ui.errors = {};
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.user.email.trim())) ui.errors.email = '请输入有效的示例邮箱，例如 demo@cognify.test。';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.user.email.trim())) ui.errors.email = '请输入有效的示例邮箱，例如 demo@clevimo.test。';
     if (ui.code !== '123456') ui.errors.code = '本轮演示验证码为 123456，可点击“填入示例”。';
     if (Object.keys(ui.errors).length) { render(); focusError(); return; }
     ui.busy = true; render();
@@ -344,7 +344,7 @@
     if (action.startsWith('review-')) { clearTimeout(flowTimer); ui.busy = false; }
     if (action === 'auth-register' || action === 'auth-login') { ui.authTab = action === 'auth-register' ? 'register' : 'login'; ui.errors = {}; render(); }
     else if (action === 'fill-code') { ui.code = '123456'; ui.errors = {}; render(); const code = document.getElementById('code'); if (code) code.focus(); }
-    else if (action === 'demo-enter') { state.user.email = 'demo@cognify.test'; ui.code = '123456'; runAuth(); }
+    else if (action === 'demo-enter') { state.user.email = 'demo@clevimo.test'; ui.code = '123456'; runAuth(); }
     else if (action === 'gender') { state.user.gender = value; save(); render(); }
     else if (action === 'purpose') {
       const old = { travel: '能在旅行时完成基本英语交流', daily: '能用英语进行简单的日常沟通', work: '能看懂常见工作邮件并简单回复' };
@@ -360,7 +360,7 @@
     else if (action === 'edit-plan') navigate('learn');
     else if (action === 'accept-plan') {
       ui.busy = true; render();
-      schedule(() => { state.completed = true; state.confirmedLearning = structuredClone(state.learning); save(); navigate('lobby'); if (!state.welcomeSeen) openModal('welcome'); }, 400);
+      schedule(() => { state.completed = true; state.confirmedLearning = structuredClone(state.learning); save(); navigate('lobby'); if (!document.body.hasAttribute('data-studio') && !state.welcomeSeen) openModal('welcome'); }, 400);
     }
     else if (action === 'nav') {
       const mapping = { home: null, learn: 'learn', games: 'games', collection: 'collection', profile: 'profile' };

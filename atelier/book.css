@@ -1,0 +1,172 @@
+#clevimo-book {
+  --cb-ink: #21395f;
+  --cb-dim: #596c82;
+  --cb-gold: #bd8a42;
+  --cb-serif: "Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  color: var(--cb-ink);
+  font: 16px/1.45 "PingFang SC","Microsoft YaHei UI",sans-serif;
+  position: fixed;
+  inset: 0;
+  width: min(430px,calc(100vw - 20px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100vh - 22px);
+  max-height: calc(100dvh - 22px);
+  margin: auto;
+  padding: 0 1px 16px;
+  background: transparent;
+  color-scheme: light;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  transform: none;
+}
+#clevimo-book[open] { animation: cb-open .46s cubic-bezier(.18,.75,.22,1) both; }
+#clevimo-book::backdrop { background: rgb(30 48 73 / 46%); backdrop-filter: blur(4px); }
+#clevimo-book * { box-sizing: border-box; }
+#clevimo-book :is(h2,h3,p,ul,fieldset,legend) { margin: 0; }
+#clevimo-book button { font: inherit; cursor: pointer; color: var(--cb-ink); }
+#clevimo-book :focus-visible { outline: 3px solid #377baf; outline-offset: 3px; }
+#clevimo-book .cb-shell {
+  padding: 6px 7px 9px 11px;
+  isolation: isolate;
+  position: relative;
+  border: 1px solid #738cac;
+  border-radius: 10px 22px 20px 9px;
+  background: linear-gradient(90deg,#647f9e,#c5dffc 4%,#8bb5e0 7%,#a8c7e4 13%,#91b6da 92%,#b9dcfc);
+  box-shadow: inset 0 0 0 2px #cfe3f9,inset 5px 0 5px #486e98;
+}
+#clevimo-book .cb-paper {
+  position: relative;
+  padding: 25px clamp(17px,6vw,32px) 27px;
+  isolation: isolate;
+  border-radius: 5px 16px 14px 5px;
+  border: 1px solid #cfb58b;
+  background:
+    linear-gradient(90deg,#dfcaab 0,#f7e9d1 1.4%,transparent 6%),
+    repeating-linear-gradient(0deg,transparent 0 20px,rgb(185 153 109 / 9%) 21px,transparent 22px),
+    radial-gradient(ellipse at top left,#fffdf6,#fff7ea 66%,#f9edda);
+  box-shadow: 0 2px 0 #e6ceae,0 3px 0 #bda07a,0 5px 0 #e7cfb0,0 6px 0 #ac8b69;
+}
+#clevimo-book .cb-paper::before {
+  content: ""; position: absolute; inset: 9px 8px 8px 7px; pointer-events: none;
+  border: 1px solid #e2c89b; border-radius: 3px 12px 10px 3px;
+}
+#clevimo-book .cb-paper::after {
+  content: ""; position: absolute; z-index: -1; inset: 9px auto auto 2px; width: 99px; height: 43px;
+  background: url(book/branch.webp) left top / contain no-repeat; mix-blend-mode: multiply; opacity: .85;
+  mask-image: radial-gradient(ellipse 73% 100% at 47% 35%,black 42%,transparent 81%);
+}
+#clevimo-book .cb-ribbon {
+  position: absolute; z-index: -1; right: 15%; bottom: -15px; width: 20px; height: 30px;
+  background: linear-gradient(90deg,#c59140,#f6d786 15%,#eabd6a 69%,#cf9b4f 96%);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+}
+#clevimo-book .cb-header {
+  display: grid; grid-template-columns: 54px 1fr 54px; align-items: center; justify-items: center; gap: 3px;
+  position: relative; padding: 4px 0 14px; border-bottom: 1px solid #d6b780;
+}
+#clevimo-book .cb-header::after {
+  content: ""; width: 5px; height: 5px; position: absolute; left: 50%; bottom: -3px;
+  background: #c99954; transform: rotate(45deg); box-shadow: 0 0 0 4px #fff7e9;
+}
+#clevimo-book .cb-header h2 { font: 700 clamp(22px,5.5vw,30px)/1.25 var(--cb-serif); letter-spacing: .07em; white-space: nowrap; }
+#clevimo-book .cb-header button {
+  position: relative; display: flex; justify-content: center; align-items: center;
+  min-height: 38px; border: 0; background: transparent; padding: 0; font-size: 14px; border-radius: 5px;
+}
+#clevimo-book .cb-header button::before { content:""; position:absolute; inset:-3px; }
+#clevimo-book .cb-header button:hover { background: #eddfbf80; }
+#clevimo-book .cb-back { justify-self: start; min-width: 34px; }
+#clevimo-book .cb-header svg { width: 18px; height: 18px; flex-shrink: 0; }
+#clevimo-book .cb-header .cb-edit-button { gap: 4px; min-width: 55px; justify-self: end; }
+#clevimo-book .cb-edit-button svg { width: 14px; }
+#clevimo-book .cb-identity { display: flex; align-items: center; gap: clamp(12px,4vw,25px); margin: 25px 0 27px; }
+#clevimo-book .cb-portrait {
+  width: clamp(74px,23vw,105px); height: auto; aspect-ratio: 1; position: relative; flex: 0 0 auto; padding: 3px;
+  border-radius: 50%; background: linear-gradient(150deg,#987244,#fff2c7,#b7833e 76%); box-shadow: 0 2px 4px #96754a40;
+}
+#clevimo-book .cb-portrait::after { content: "✦"; position: absolute; bottom: -5px; left: calc(50% - 8px); color: #b07e32; background: #fff2cb; border: 1px solid #b78949; border-radius: 50%; width: 17px; height: 17px; line-height: 15px; font-size: 12px; text-align:center; }
+#clevimo-book .cb-portrait img { width: 100%; height: 100%; display:block; border-radius: 50%; object-fit:cover; }
+#clevimo-book .cb-name { min-width: 0; }
+#clevimo-book .cb-name h3 { font: 700 clamp(21px,5.8vw,32px)/1.28 var(--cb-serif); overflow-wrap: anywhere; }
+#clevimo-book .cb-name span { display: inline-block; color: var(--cb-dim); font-size: 14px; margin-top: 7px; padding-top: 5px; border-top: 1px solid #d8b77f; }
+#clevimo-book .cb-goal {
+  position: relative; padding: 21px 20px 18px; border: 1px solid #bb954f;
+  border-radius: 10px; text-align: center; isolation: isolate;
+  background: linear-gradient(170deg,#f4f4ec,#fff9e9 48%,#fbf3de);
+  box-shadow: inset 0 0 0 2px #fef4d6,inset 0 0 0 3px #d8bf8a;
+}
+#clevimo-book .cb-goal h3 {
+  position: absolute; top: 0; left: 50%; transform: translate(-50%,-55%);
+  color: #fffbea; border: 1px solid #c4984d; border-radius: 12px; padding: 3px 14px;
+  background: linear-gradient(180deg,#537dad,#3c608f); box-shadow: inset 0 0 0 1px #ffeba8; white-space: nowrap;
+  font: 650 15px/1.3 var(--cb-serif); letter-spacing: .08em;
+}
+#clevimo-book .cb-goal::before,#clevimo-book .cb-goal::after {
+  content:""; position: absolute; z-index: -1; bottom: 6px; pointer-events: none; mix-blend-mode: multiply; opacity: .9;
+  mask-image: radial-gradient(ellipse 75% 84% at 50% 59%,black 45%,transparent 83%);
+  background-size: contain; background-repeat: no-repeat; background-position: left bottom;
+}
+#clevimo-book .cb-goal::before { left: 6px; width: 49px; height: 31px; background-image: url(book/books.webp); }
+#clevimo-book .cb-goal::after { right: 6px; width: 26px; height: 40px; background-image: url(book/hourglass.webp); }
+#clevimo-book .cb-goal-contents { padding: 0 9px; }
+#clevimo-book .cb-goal p { font: 650 clamp(17px,4.5vw,21px)/1.5 var(--cb-serif); color: #293e5c; overflow-wrap: anywhere; }
+#clevimo-book .cb-goal small { display: inline-block; font-size: 14px; color: #59677d; margin-top: 3px; }
+#clevimo-book .cb-goal strong { font-weight: 700; color: #315781; }
+#clevimo-book .cb-stamps { margin-top: 23px; }
+#clevimo-book .cb-medal-title { display:flex; align-items: center; gap: 10px; }
+#clevimo-book .cb-medal-title::before { content: ""; height: 1px; width: 18px; background: #c4a069; }
+#clevimo-book .cb-medal-title::after { content: ""; height: 1px; flex:1; background: linear-gradient(90deg,#c4a069,transparent); }
+#clevimo-book .cb-medal-title h3 { font: 700 19px/1.45 var(--cb-serif); }
+#clevimo-book .cb-medal-title span { font: 14px/1 Georgia,serif; color: #79623f; }
+#clevimo-book .cb-stamps ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+#clevimo-book .cb-medal { display: flex; flex-direction: column; align-items: center; text-align:center; padding-top:9px; min-width:0; }
+#clevimo-book .cb-medal img {
+  height: clamp(64px,16vw,84px); width: auto; max-width: 86%; object-fit: contain; mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 52%,black 61%,transparent 92%);
+}
+#clevimo-book .cb-medal b { font: 650 14px/1.5 var(--cb-serif); margin-top: 4px; }
+#clevimo-book .cb-medal small { font-size: 12px; color: #606d76; }
+#clevimo-book .cb-medal-1.is-earned img { filter: hue-rotate(-18deg); }
+#clevimo-book .cb-medal-2.is-earned img { filter: hue-rotate(22deg); }
+#clevimo-book .cb-edit { padding: 22px 0 2px; display: grid; gap: 9px; }
+#clevimo-book .cb-edit fieldset { padding: 0; border: none; min-width: 0; margin-bottom: 5px; }
+#clevimo-book .cb-edit legend,#clevimo-book .cb-edit>label { color: var(--cb-ink); font-size: 15px; font-weight: 650; }
+#clevimo-book .cb-edit>label small { color: #657484; font-size: 12px; font-weight: 400; margin-left: 4px; }
+#clevimo-book .cb-avatars { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; margin-top: 8px; }
+#clevimo-book .cb-avatar-choice { position: relative; cursor: pointer; }
+#clevimo-book .cb-avatar-choice input { position:absolute; opacity: 0; width: 1px; height:1px; }
+#clevimo-book .cb-avatar-choice span {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; border: 1px solid #d7c8aa;
+  color: #4e6075; background: #fff9ec; padding: 6px 3px; border-radius: 7px; font-size: 13px;
+}
+#clevimo-book .cb-avatar-choice img { height:42px; width:42px; border-radius:50%; object-fit: cover; }
+#clevimo-book .cb-avatar-choice input:checked+span { border: 2px solid #557eac; padding: 5px 2px; background: #e5eff7; color: #234d79; }
+#clevimo-book .cb-avatar-choice input:focus-visible+span { outline: 3px solid #477baf; outline-offset:2px; }
+#clevimo-book .cb-edit>input {
+  border: 1px solid #ae9f83; background: #fffdf6; width: 100%; min-width: 0; min-height:43px; color: var(--cb-ink);
+  border-radius:6px; padding: 8px 10px; font: inherit; margin:0 0 3px; appearance: none;
+}
+#clevimo-book .cb-form-error { color: #9a3928; font-size: 14px; }
+#clevimo-book .cb-form-error:empty { display: none; }
+#clevimo-book .cb-form-actions { display: flex; justify-content: flex-end; gap:10px; margin-top:8px; }
+#clevimo-book .cb-form-actions button { min-height:43px; padding:8px 18px; border-radius:6px; border:1px solid #bdab8b; background:#fff9e9; }
+#clevimo-book .cb-form-actions button[type=submit] { background:#385e89; border-color:#2b527e; color: #fff; }
+@keyframes cb-open {
+  from { opacity: .25; transform: perspective(1100px) translate(var(--cb-dx,0),var(--cb-dy,40px)) scale(.34) rotateY(-54deg) rotate(-3deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-height:650px) {
+  #clevimo-book .cb-paper { padding-top: 18px; padding-bottom: 18px; }
+  #clevimo-book .cb-identity { margin: 17px 0 23px; }
+  #clevimo-book .cb-portrait { width: 72px; }
+  #clevimo-book .cb-stamps { margin-top: 16px; }
+  #clevimo-book .cb-medal img { height: 57px; }
+}
+@media (prefers-reduced-motion:reduce) { #clevimo-book[open] { animation: none; } }
+[data-motion="off"] #clevimo-book[open] { animation: none; }
